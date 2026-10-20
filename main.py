@@ -10,33 +10,33 @@ class Hangman:
         self.__max_attempts = max_attempts
         self.__attempts_left = max_attempts
         self.__guessed_letters = set()
-    
+
     def guess_letter(self, letter):
         letter = letter.lower()
         if letter in self.__guessed_letters:
             print(f"You've already guessed '{letter}'. Guess another letter.")
             return
-        
+
         self.__guessed_letters.add(letter)
-        
+
         if letter in self.__word:
             print(f"Good guess: '{letter}' is in the word!")
         else:
             print(f"Bad luck: '{letter}' is not in the word.")
             self.__attempts_left -= 1
-    
+
     def is_game_over(self):
         return self.__attempts_left <= 0 or all(letter in self.__guessed_letters for letter in self.__word)
-    
+
     def get_masked_word(self):
         return "".join(
-            char if char in self.__guessed_letters else "_" 
+            char if char in self.__guessed_letters else "_"
             for char in self.__word
         )
-    
+
     def get_attempts_left(self):
         return self.__attempts_left
-    
+
     def get_word(self):
         return self.__word
 
@@ -70,17 +70,17 @@ if __name__ == "__main__":
     while not game.is_game_over():
         print(game.get_masked_word())
         print(f"Attempts left: {game.get_attempts_left()}")
-        
+
         try:
             letter = input("Enter a letter: ").strip()
         except (KeyboardInterrupt, EOFError):
             print("\nGame interrupted. Exiting.")
             break
-            
+
         if len(letter) != 1 or not letter.isalpha():
             print("Enter a single letter.")
             continue
-            
+
         game.guess_letter(letter)
 
     if game.is_game_over():
