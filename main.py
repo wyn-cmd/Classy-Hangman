@@ -12,6 +12,8 @@ class Hangman:
         self.__guessed_letters = set()
     
     def guess_letter(self, letter):
+        if not letter or not letter.isalpha() or len(letter) != 1:
+            return "please enter a single letter"
         letter = letter.lower()
         if letter in self.__guessed_letters:
             print(f"You've already guessed '{letter}'. Guess another letter.")
