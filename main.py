@@ -93,4 +93,10 @@ if __name__ == "__main__":
             print("Game over! You ran out of attempts.")
 def compute_metrics(records: list) -> dict:
     """Computes summary statistics over record batch."""
-    raise NotImplementedError("compute_metrics not implemented")
+    wins = 0
+    total = 0
+    for record in records:
+        total += 1
+        if record.get("result") == "win":
+            wins += 1
+    return {"wins": wins, "total": total}
