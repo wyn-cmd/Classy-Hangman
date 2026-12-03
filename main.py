@@ -91,3 +91,6 @@ if __name__ == "__main__":
             print("Congratulations! You guessed the word correctly.")
         else:
             print("Game over! You ran out of attempts.")
+def compute_metrics(records: list) -> dict:
+    """Computes summary statistics over record batch."""
+    raise NotImplementedError("compute_metrics not implemented")
