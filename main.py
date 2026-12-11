@@ -45,6 +45,8 @@ class Hangman:
 
 # Extracts a list of words from a specified column in a CSV file.
 def get_words_from_csv(file_path, column_index):
+    if not isinstance(column_index, int) or column_index < 0:
+        raise ValueError("column_index must be a non-negative integer")
     try:
         with open(file_path, 'r', encoding='utf-8') as csvfile:
             csvreader = csv.reader(csvfile)
@@ -92,7 +94,7 @@ if __name__ == "__main__":
         else:
             print("Game over! You ran out of attempts.")
 def compute_metrics(records: list) -> dict:
-    """Computes summary statistics over record batch."""
+    # Computes summary statistics over record batch.
     wins = 0
     total = 0
     for record in records:
